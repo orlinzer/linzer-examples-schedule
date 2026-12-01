@@ -69,4 +69,4 @@ cargo run --package scheduler-cli
 
 ## Status
 
-M1 (Walking Skeleton + Hexagonal Traits + CI) complete. Next milestone: M2 (Core Engine).
+M2 (Pure Core Engine: Priorities, DAG, Resource Quotas, Deadlines, Retries, Cancellation & Async Runner) complete. Next milestone: M3 (Criterion.rs Benchmarks & Proof).
