@@ -69,4 +69,4 @@ cargo run --package scheduler-cli
 
 ## Status
 
-M2 (Pure Core Engine: Priorities, DAG, Resource Quotas, Deadlines, Retries, Cancellation & Async Runner) in progress on `feat/m2-core-engine`. Next milestone: M3 (Criterion.rs Benchmarks & Proof).
+M2 (Pure Core Engine: Priorities, DAG, Resource Quotas, Deadlines, Retries, Cancellation & Async Runner) complete. Next milestone: M3 (Criterion.rs Benchmarks & Proof).
