@@ -38,5 +38,8 @@ jobs:
       - name: Run workspace tests
         run: cargo test --workspace --all-targets
 
+      - name: Compile Criterion benchmarks
+        run: cargo bench --workspace --no-run
+
       - name: Smoke-run scheduler CLI
         run: cargo run --package scheduler-cli

@@ -58,15 +58,18 @@ flowchart TD
 - Web-based admin UI
 - Full timezone-aware cron calendar DSL
 
-## Quickstart (Walking Skeleton)
+## Verification & Benchmarks
 
 ```bash
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace --all-targets
 cargo run --package scheduler-cli
+cargo bench --bench scheduler_bench -- --quick
 ```
+
+See [docs/benchmarks.md](./docs/benchmarks.md) for full `Criterion.rs` methodology and observed throughput/scaling results (`~791k tasks/sec` core dispatch on 1,000 tasks, `~660k tasks/sec` on a 1,000-node layered DAG).
 
 ## Status
 
-M2 (Pure Core Engine: Priorities, DAG, Resource Quotas, Deadlines, Retries, Cancellation & Async Runner) complete. Next milestone: M3 (Criterion.rs Benchmarks & Proof).
+M3 (Criterion.rs Benchmarks & Proof) complete. Next milestone: M4 (CLI Trace Polish & Demo).
