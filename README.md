@@ -72,4 +72,4 @@ See [docs/benchmarks.md](./docs/benchmarks.md) for full `Criterion.rs` methodolo
 
 ## Status
 
-M3 (Criterion.rs Benchmarks & Proof) complete. Next milestone: M4 (CLI Trace Polish & Demo).
+M4 (CLI Trace Timeline & Multi-Scenario Demo) complete. Next milestone: M5 (Senior/Lead Docs, Audit & `v1.0.0` Release).
