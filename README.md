@@ -58,6 +58,15 @@ flowchart TD
 - Web-based admin UI
 - Full timezone-aware cron calendar DSL
 
+## Quickstart (Walking Skeleton)
+
+```bash
+cargo fmt --all -- --check
+cargo clippy --workspace --all-targets -- -D warnings
+cargo test --workspace --all-targets
+cargo run --package scheduler-cli
+```
+
 ## Status
 
-M0 (Scope & Stack Lock) complete. Next milestone: M1 (Project Scaffolding & CI).
+M1 (Walking Skeleton + Hexagonal Traits + CI) complete. Next milestone: M2 (Core Engine).
