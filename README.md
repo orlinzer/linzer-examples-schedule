@@ -69,4 +69,4 @@ cargo run --package scheduler-cli
 
 ## Status
 
-M1 (Walking Skeleton + Hexagonal Traits + CI) in progress on `feat/m1-walking-skeleton`. Next milestone: M2 (Core Engine).
+M1 (Walking Skeleton + Hexagonal Traits + CI) complete. Next milestone: M2 (Core Engine).
