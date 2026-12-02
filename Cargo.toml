@@ -1,0 +1,35 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/scheduler-core",
+    "crates/scheduler-runtime",
+    "crates/scheduler-cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+authors = ["Or Linzer"]
+repository = "https://github.com/orlinzer/linzer-examples-schedule"
+
+[workspace.dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+parking_lot = "0.12"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tokio = { version = "1.44", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
