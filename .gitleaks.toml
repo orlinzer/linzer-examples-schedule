@@ -1,0 +1,4 @@
+title = "linzer-examples-schedule Gitleaks Configuration"
+
+[extend]
+useDefault = true
