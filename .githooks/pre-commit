@@ -1,0 +1,25 @@
+#!/bin/sh
+set -eu
+
+echo "Running pre-commit hook..."
+
+STAGED_FILES="$(git diff --cached --name-only --diff-filter=ACM)"
+if [ -z "$STAGED_FILES" ]; then
+    echo "No staged files to check. Skipping..."
+    exit 0
+fi
+
+STAGED_SH_FILES="$(printf '%s\n' "$STAGED_FILES" | grep '\.sh$' || true)"
+if [ -n "$STAGED_SH_FILES" ]; then
+    # shellcheck disable=SC2086
+    ./run.sh validate-sh $STAGED_SH_FILES
+fi
+
+if command -v gitleaks >/dev/null 2>&1; then
+    echo "Running gitleaks on staged changes..."
+    gitleaks protect --staged --verbose
+else
+    echo "Note: gitleaks not installed locally; secret scan will run in CI."
+fi
+
+echo "Pre-commit checks passed."

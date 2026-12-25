@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+# Block direct pushes to refs/heads/main unless ALLOW_MAIN_PUSH=1 is explicitly set.
+if [ "${ALLOW_MAIN_PUSH:-0}" = "1" ]; then
+    exit 0
+fi
+
+while read -r _local_ref _local_sha remote_ref _remote_sha; do
+    if [ "$remote_ref" = "refs/heads/main" ]; then
+        echo "ERROR: Direct push to 'main' is blocked by .githooks/pre-push." >&2
+        echo "Push to 'dev' (or a feature branch) and open a Pull Request targeting 'main'." >&2
+        echo "Emergency override: ALLOW_MAIN_PUSH=1 git push ..." >&2
+        exit 1
+    fi
+done
+
+exit 0
